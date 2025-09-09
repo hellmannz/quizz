@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semana da Informática - Quiz</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+</head>
+<body class="has-background-grey-dark has-text-light">
+  <section class="section">
+    <div class="container" style="max-width: 900px;">
+
+      <!-- Notificação -->
+      <div id="notification-message" class="notification is-hidden is-fixed" style="position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 1000; min-width: 300px; text-align: center;"></div>
+
+      <!-- Botão de iniciar -->
+      <div class="has-text-centered mb-4">
+        <button class="button is-light is-medium" onclick="initQuiz()">Iniciar Quiz</button>
+      </div>
+
+      <!-- Cabeçalho -->
+      <div class="box has-background-dark has-text-light">
+        <h1 class="title is-3 has-text-light">Semana da Informática</h1>
+        <h2 class="subtitle is-5 has-text-light">Quiz de Desenvolvimento de Sistemas</h2>
+      </div>
+
+      <!-- Placar -->
+      <div class="columns">
+        <div class="column">
+          <div class="card has-background-info-dark">
+            <div class="card-content has-text-centered">
+              <p class="title is-5 has-text-light">Time A</p>
+              <p id="scoreA" class="title is-3 has-text-light">0</p>
+              <button class="button is-info mt-2 team-button" onclick="chooseTeam('A')">Responder</button>
+            </div>
+          </div>
+        </div>
+        <div class="column">
+          <div class="card has-background-success-dark">
+            <div class="card-content has-text-centered">
+              <p class="title is-5 has-text-light">Time B</p>
+              <p id="scoreB" class="title is-3 has-text-light">0</p>
+              <button class="button is-success mt-2 team-button" onclick="chooseTeam('B')">Responder</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pergunta -->
+      <div class="box has-background-dark has-text-centered">
+        <p id="question" class="title is-5 has-text-light">Escolha um time para começar!</p>
+      </div>
+
+      <!-- Respostas -->
+      <div id="options" class="columns is-multiline"></div>
+
+      <!-- Resultado - CORRIGIDO PARA TEMA ESCURO -->
+      <div id="result" class="box has-background-dark has-text-centered is-hidden">
+        <h2 class="title is-4 has-text-light">Resultado Final</h2>
+        <p id="finalScore" class="subtitle is-5 has-text-light mb-4"></p>
+        <button class="button is-light is-medium" onclick="restartQuiz()">Reiniciar Quiz</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="questions.js"></script>
+  <script src="functions.js"></script>
+</body>
+</html>
